@@ -1,0 +1,236 @@
+@font-face {
+  font-family: "Roboto";
+  src: url(./assets/fonts/Roboto-Regular.ttf);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+p {
+  font-size: 16px;
+  color: hsl(235, 18%, 26%);
+  font-weight: 500;
+}
+body {
+  background-color: hsl(234, 29%, 20%);
+}
+.container {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: transparent;
+  font-family: "Roboto", sans-serif;
+
+  gap: 20px;
+}
+.sign-up {
+  border-radius: 20px;
+  max-width: 700px;
+  align-items: center;
+  display: flex;
+  background-color: hsl(0, 0%, 100%);
+  padding: 20px;
+  height: auto;
+}
+
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+.sidebar h1 {
+  color: hsl(234, 29%, 20%);
+  font-size: 50px;
+  font-weight: 800;
+}
+.sidebar ul {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  gap: 10px;
+}
+.sidebar ul li {
+  display: flex;
+  gap: 10px;
+  color: hsl(234, 29%, 20%);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+form div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+form input[type="email"] {
+  padding: 10px;
+  border: 1px solid hsl(234, 29%, 20%);
+  border-radius: 5px;
+  width: 100%;
+}
+form input[type="email"]::placeholder {
+  color: hsl(0, 0%, 58%);
+}
+
+label {
+  font-weight: 800;
+  color: hsl(235, 18%, 26%);
+  font-size: 13px;
+}
+form input[type="email"]:focus {
+  outline: none;
+  border-color: hsl(234, 29%, 20%);
+  box-shadow: 0 0 2px hsl(234, 29%, 20%);
+}
+.error {
+  color: hsl(4, 100%, 67%);
+  border: 2px solid hsl(4, 100%, 67%) !important;
+  background-color: hsla(4, 100%, 67%, 0.315);
+}
+.label-group {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.label-group p {
+  color: hsl(4, 100%, 67%);
+  font-size: 13px;
+  font-weight: 900;
+}
+form button {
+  padding: 15px;
+  background-color: hsl(234, 29%, 20%);
+  color: hsl(0, 0%, 100%);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 2s;
+}
+button:hover {
+  background: linear-gradient(to right, hsl(340, 93%, 60%), hsl(4, 100%, 67%));
+  box-shadow:
+    -10px 10px 30px 0px hsl(4, 100%, 67%),
+    10px 10px 30px 0px hsl(4, 100%, 67%);
+}
+.success-message {
+  display: none;
+  flex-direction: column;
+  max-width: 350px;
+  gap: 30px;
+  padding: 30px;
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 20px;
+}
+.success-message img {
+  width: 50px;
+}
+.success-message div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.success-message h1 {
+  font-size: 40px;
+}
+.success-message p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.success-message button {
+  border: none;
+  background-color: hsl(235, 18%, 26%);
+  font-weight: 700;
+  padding: 15px;
+  border-radius: 10px;
+  color: hsl(0, 0%, 100%);
+}
+.loadingimg {
+  width: 50%;
+}
+.loading-skeleton {
+  background-color: #e2e2e2;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Effet de brillance qui passe sur le gris */
+.loading-skeleton::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+@media (max-width: 1023px) and (min-width: 501px) {
+
+  .sign-up {
+    flex-direction: column-reverse;
+    width: 500px;
+    height: auto;
+  }
+  .loadingimg {
+    width: 100%;
+    margin: 0;
+  }
+  .img-fluid {
+    max-width: 100%;
+  }
+}
+@media screen and (max-width: 500px) {
+
+  .sign-up {
+    padding: 0;
+    width: 300px;
+    flex-direction: column-reverse;
+    border-radius: 0 0 20px 20px;
+  }
+  .loadingimg {
+    width: 100%;
+    margin: 0;
+  }
+  .img-fluid {
+    max-width: 100%;
+  }
+  .sidebar h1 {
+    font-size: 30px;
+  }
+  p {
+    font-size: 14px;
+  }
+  .sidebar ul li {
+    align-items: flex-start;
+  }
+  form input[type="email"] {
+    padding: 15px;
+  }
+  .success-message {
+    width: 300px;
+  }
+}
